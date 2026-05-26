@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thi Thử Tốt Nghiệp THPT Năm 2025 Môn Toán - Mã Đề 19</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for rendering math formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .correct-bg { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .wrong-bg { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        .explanation { display: none; margin-top: 15px; padding: 15px; background-color: #f8fafc; border-left: 4px solid #3b82f6; border-radius: 4px; }
+        table.custom-table th, table.custom-table td { border: 1px solid #d1d5db; padding: 8px; text-align: center; }
+        table.custom-table th { background-color: #f3f4f6; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 p-4 md:p-8">
+
+    <!-- Timer display -->
+    <div id="timerDisplay" class="fixed top-4 right-4 bg-red-600 text-white font-bold px-4 py-2 rounded-lg shadow-lg z-50 text-xl border-2 border-white transition-all duration-300">
+        Thời gian còn lại: <span id="timeRemaining">90:00</span>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="fixed inset-0 bg-black bg-opacity-60 z-[100] hidden backdrop-blur-sm">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white rounded-xl p-6 max-w-sm w-full mx-4 shadow-2xl transform transition-all">
+                <h3 class="text-2xl font-bold mb-4 text-blue-700 border-b pb-2">Thông báo</h3>
+                <p id="modalMessage" class="text-gray-700 mb-6 font-medium text-lg"></p>
+                <div class="flex justify-end space-x-3">
+                    <button id="modalCancelBtn" class="px-5 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 font-semibold transition shadow-sm">Hủy</button>
+                    <button id="modalConfirmBtn" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold transition shadow-sm">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto bg-white p-6 md:p-10 rounded-xl shadow-lg border border-gray-100">
+        
+        <!-- Header -->
+        <div class="text-center mb-8 border-b-2 border-blue-200 pb-6">
+            <h1 class="text-3xl font-bold uppercase text-blue-800">Trường THPT - Tổ Toán</h1>
+            <h2 class="text-2xl font-semibold mt-2">Thi Thử Tốt Nghiệp - Năm Học 2024 - 2025</h2>
+            <h3 class="text-xl font-medium mt-1 text-gray-700">Môn: TOÁN, Lớp 12</h3>
+            <p class="text-gray-600 italic mt-2">Thời gian: 90 phút (không kể thời gian phát đề)</p>
+            <div class="inline-block mt-4 px-4 py-1 bg-red-100 border border-red-300 rounded-md">
+                <p class="font-bold text-red-600 text-lg">Mã đề thi: 19</p>
+            </div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- PHẦN I -->
+            <div class="mb-10">
+                <h3 class="text-xl font-bold bg-blue-100 text-blue-800 p-3 rounded-lg mb-4 shadow-sm border border-blue-200">
+                    PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+                </h3>
+
+                <!-- Q1 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q1_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 1. Hàm số $y=f(x)$ liên tục và có bảng biến thiên trên đoạn $[-1;3]$ cho trong hình bên. Gọi M là giá trị lớn nhất của hàm số $y=f(x)$ trên đoạn $[-1;3]$. Tìm mệnh đề đúng?</p>
+                    <div class="my-4 text-center">
+                        <img src="5I.png" alt="Bảng biến thiên Câu 1" class="mx-auto max-w-sm border rounded-lg p-1 bg-white shadow-sm" onerror="this.outerHTML='<div class=\'text-red-500 italic p-4 border border-red-300 rounded bg-red-50\'>[Không tìm thấy ảnh 5I.png - Vui lòng đặt ảnh vào cùng thư mục]</div>'">
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q1" value="A" class="w-4 h-4 text-blue-600"> <span>A. $M=f(-1)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q1" value="B" class="w-4 h-4 text-blue-600"> <span>B. $M=f(2)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q1" value="C" class="w-4 h-4 text-blue-600"> <span>C. $M=f(3)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q1" value="D" class="w-4 h-4 text-blue-600"> <span>D. $M=f(0)$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: D</strong><br>
+                        <em>Giải chi tiết:</em> Quan sát bảng biến thiên trên đoạn $[-1; 3]$, hàm số tăng từ một giá trị tại $x=-1$ lên điểm cực đại tại $x=0$, sau đó giảm xuống cực tiểu tại $x=2$ và tăng lại tại $x=3$. Tuy nhiên đỉnh cực đại tại $x=0$ luôn là điểm cao nhất trên đồ thị. Vậy giá trị lớn nhất $M = f(0)$.
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q2_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 2. Mệnh đề nào sau đây đúng?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q2" value="A" class="w-4 h-4 text-blue-600"> <span>A. $\int\frac{1}{1-4x}dx=-\frac{1}{4}\ln|8x-2|+C$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q2" value="B" class="w-4 h-4 text-blue-600"> <span>B. $\int\frac{1}{1-4x}dx=-4\ln\frac{1}{|1-4x|}+C$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q2" value="C" class="w-4 h-4 text-blue-600"> <span>C. $\int\frac{1}{1-4x}dx=-\frac{1}{4}\ln|1-4x|+C$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q2" value="D" class="w-4 h-4 text-blue-600"> <span>D. $\int\frac{1}{1-4x}dx=\frac{1}{4}\ln|1-4x|+C$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: C</strong><br>
+                        <em>Giải chi tiết:</em> Áp dụng công thức nguyên hàm cơ bản mở rộng: $\int \frac{1}{ax+b}dx = \frac{1}{a}\ln|ax+b| + C$. <br>
+                        Thay $a = -4, b = 1$, ta được $\int \frac{1}{1-4x}dx = \frac{1}{-4}\ln|1-4x| + C = -\frac{1}{4}\ln|1-4x| + C$.
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q3_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 3. Tìm tập nghiệm S của phương trình $\log_3(2x+1)-\log_3(x-1)=1$.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q3" value="A" class="w-4 h-4 text-blue-600"> <span>A. $S=\{1\}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q3" value="B" class="w-4 h-4 text-blue-600"> <span>B. $S=\{4\}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q3" value="C" class="w-4 h-4 text-blue-600"> <span>C. $S=\{3\}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q3" value="D" class="w-4 h-4 text-blue-600"> <span>D. $S=\{2\}$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: B</strong><br>
+                        <em>Giải chi tiết:</em> Điều kiện: $2x+1>0$ và $x-1>0 \Leftrightarrow x > 1$.<br>
+                        Phương trình $\Leftrightarrow \log_3\left(\frac{2x+1}{x-1}\right) = 1 \Leftrightarrow \frac{2x+1}{x-1} = 3^1 \Leftrightarrow 2x+1 = 3(x-1) \Leftrightarrow 2x+1 = 3x-3 \Leftrightarrow x=4$. <br>
+                        Giá trị $x=4$ thỏa mãn điều kiện. Vậy $S=\{4\}$.
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q4_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 4. Trong không gian Oxyz, cho ba vectơ $\vec{a}=(1;-1;2)$, $\vec{b}=(3;0;-1)$, $\vec{c}=(-2;5;1)$. Vectơ $\vec{d} = \vec{a} + \vec{b} - \vec{c}$ có tọa độ là:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q4" value="A" class="w-4 h-4 text-blue-600"> <span>A. $(6;-6;0)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q4" value="B" class="w-4 h-4 text-blue-600"> <span>B. $(-6;6;0)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q4" value="C" class="w-4 h-4 text-blue-600"> <span>C. $(6;0;-6)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q4" value="D" class="w-4 h-4 text-blue-600"> <span>D. $(0;6;-6)$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: A</strong><br>
+                        <em>Giải chi tiết:</em> Ta thực hiện phép cộng trừ tọa độ tương ứng của các vectơ:<br>
+                        Hoành độ: $1 + 3 - (-2) = 6$<br>
+                        Tung độ: $-1 + 0 - 5 = -6$<br>
+                        Cao độ: $2 + (-1) - 1 = 0$<br>
+                        Vậy $\vec{d} = (6; -6; 0)$.
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q5_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 5. Trong không gian Oxyz, phương trình của đường thẳng $d$ đi qua điểm $M(1;2;-3)$ và có vectơ chỉ phương $\vec{u}=(2;-1;1)$ là:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q5" value="A" class="w-4 h-4 text-blue-600"> <span>A. $\frac{x-1}{2} = \frac{y-2}{-1} = \frac{z+3}{1}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q5" value="B" class="w-4 h-4 text-blue-600"> <span>B. $\frac{x-2}{1} = \frac{y+1}{2} = \frac{z-1}{-3}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q5" value="C" class="w-4 h-4 text-blue-600"> <span>C. $\frac{x+1}{2} = \frac{y+2}{-1} = \frac{z-3}{1}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q5" value="D" class="w-4 h-4 text-blue-600"> <span>D. $\frac{x+2}{1} = \frac{y-1}{2} = \frac{z+1}{-3}$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: A</strong><br>
+                        <em>Giải chi tiết:</em> Phương trình chính tắc của đường thẳng đi qua $M(x_0; y_0; z_0)$ có vectơ chỉ phương $\vec{u}=(a;b;c)$ là $\frac{x-x_0}{a} = \frac{y-y_0}{b} = \frac{z-z_0}{c}$. <br>
+                        Thay tọa độ $M(1;2;-3)$ và $\vec{u}=(2;-1;1)$ ta được: $\frac{x-1}{2} = \frac{y-2}{-1} = \frac{z+3}{1}$.
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q6_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 6. Cấp số cộng $(u_n)$ có $u_1 = -2$ và công sai $d=3$. Số hạng $u_{10}$ là:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q6" value="A" class="w-4 h-4 text-blue-600"> <span>A. $u_{10} = -2 \cdot 3^9$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q6" value="B" class="w-4 h-4 text-blue-600"> <span>B. $u_{10} = 25$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q6" value="C" class="w-4 h-4 text-blue-600"> <span>C. $u_{10} = 28$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q6" value="D" class="w-4 h-4 text-blue-600"> <span>D. $u_{10} = -29$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: B</strong><br>
+                        <em>Giải chi tiết:</em> Áp dụng công thức số hạng tổng quát của cấp số cộng: $u_n = u_1 + (n-1)d$. <br>
+                        Thay $n=10$, ta có: $u_{10} = u_1 + 9d = -2 + 9 \times 3 = -2 + 27 = 25$.
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q7_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 7. Tập nghiệm của bất phương trình $3^{x^2 - 2x} < 27$ là</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q7" value="A" class="w-4 h-4 text-blue-600"> <span>A. $(-\infty;-1)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q7" value="B" class="w-4 h-4 text-blue-600"> <span>B. $(3;+\infty)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q7" value="C" class="w-4 h-4 text-blue-600"> <span>C. $(-1;3)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q7" value="D" class="w-4 h-4 text-blue-600"> <span>D. $(-\infty;-1) \cup (3;+\infty)$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: C</strong><br>
+                        <em>Giải chi tiết:</em> Bất phương trình tương đương: $3^{x^2 - 2x} < 3^3$. <br>
+                        Vì cơ số $3 > 1$ nên bất phương trình giữ nguyên chiều: $x^2 - 2x < 3 \Leftrightarrow x^2 - 2x - 3 < 0$. <br>
+                        Giải tam thức bậc hai, ta được tập nghiệm là $-1 < x < 3$, hay tập nghiệm là $( -1; 3 )$.
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q8_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 8. Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA \perp (ABCD)$, $SA=a\sqrt{3}$. Góc giữa đường thẳng SB và mặt phẳng $(SAD)$ là:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q8" value="A" class="w-4 h-4 text-blue-600"> <span>A. $30^\circ$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q8" value="B" class="w-4 h-4 text-blue-600"> <span>B. $45^\circ$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q8" value="C" class="w-4 h-4 text-blue-600"> <span>C. $60^\circ$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q8" value="D" class="w-4 h-4 text-blue-600"> <span>D. $90^\circ$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: A</strong><br>
+                        <em>Giải chi tiết:</em> Ta có $BA \perp AD$ (đáy là hình vuông) và $BA \perp SA$ (do $SA \perp (ABCD)$). Suy ra $BA \perp (SAD)$. <br>
+                        Hình chiếu vuông góc của điểm B lên mặt phẳng (SAD) là A. Do đó hình chiếu vuông góc của đường thẳng SB lên mặt phẳng (SAD) là đường thẳng SA. <br>
+                        Góc giữa SB và mặt phẳng (SAD) chính là góc $\widehat{BSA}$. <br>
+                        Xét tam giác vuông SAB tại A, ta có: $\tan \widehat{BSA} = \frac{AB}{SA} = \frac{a}{a\sqrt{3}} = \frac{1}{\sqrt{3}}$. Suy ra $\widehat{BSA} = 30^\circ$.
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q9_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 9. Đồ thị hàm số nào dưới đây có dạng đường cong như hình bên?</p>
+                    <div class="my-4 text-center">
+                        <img src="6I.png" alt="Đồ thị hàm số Câu 9" class="mx-auto max-w-sm border rounded-lg p-1 bg-white shadow-sm" onerror="this.outerHTML='<div class=\'text-red-500 italic p-4 border border-red-300 rounded bg-red-50\'>[Không tìm thấy ảnh 6I.png - Vui lòng đặt ảnh vào cùng thư mục]</div>'">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q9" value="A" class="w-4 h-4 text-blue-600"> <span>A. $y=x^3-3x^2+2$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q9" value="B" class="w-4 h-4 text-blue-600"> <span>B. $y=-x^3+3x^2+2$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q9" value="C" class="w-4 h-4 text-blue-600"> <span>C. $y=x^4-2x^2+2$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q9" value="D" class="w-4 h-4 text-blue-600"> <span>D. $y=-x^4+2x^2+2$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: A</strong><br>
+                        <em>Giải chi tiết:</em> Dựa vào đồ thị có dạng đường cong hình chữ N, đây là đồ thị của hàm đa thức bậc 3. Do nhánh cuối cùng đi lên (tiến đến $+\infty$) nên hệ số bậc cao nhất $a>0$. Ta chọn đáp án A: $y=x^3-3x^2+2$.
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q10_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 10. Tìm họ nguyên hàm của hàm số $f(x)=e^{2x} + x^2$.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q10" value="A" class="w-4 h-4 text-blue-600"> <span>A. $F(x) = \frac{e^{2x}}{2} + \frac{x^3}{3} + C$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q10" value="B" class="w-4 h-4 text-blue-600"> <span>B. $F(x) = e^{2x} + \frac{x^3}{3} + C$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q10" value="C" class="w-4 h-4 text-blue-600"> <span>C. $F(x) = 2e^{2x} + 2x + C$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q10" value="D" class="w-4 h-4 text-blue-600"> <span>D. $F(x) = \frac{e^{2x}}{2} + 2x + C$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: A</strong><br>
+                        <em>Giải chi tiết:</em> Áp dụng quy tắc tính nguyên hàm cơ bản: $\int (e^{ax} + x^n)dx = \frac{1}{a}e^{ax} + \frac{x^{n+1}}{n+1} + C$. <br>
+                        Do đó $\int (e^{2x} + x^2)dx = \frac{e^{2x}}{2} + \frac{x^3}{3} + C$.
+                    </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q11_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 11. Cho hàm số $f(x) = \frac{x+1}{x-2}$. Khẳng định nào sau đây đúng?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q11" value="A" class="w-4 h-4 text-blue-600"> <span>A. Hàm số nghịch biến trên khoảng $(-\infty;2)$ và $(2;+\infty)$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q11" value="B" class="w-4 h-4 text-blue-600"> <span>B. Hàm số đồng biến trên $\mathbb{R} \setminus \{2\}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q11" value="C" class="w-4 h-4 text-blue-600"> <span>C. Hàm số nghịch biến trên $\mathbb{R} \setminus \{2\}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q11" value="D" class="w-4 h-4 text-blue-600"> <span>D. Hàm số đồng biến trên khoảng $(-\infty;2)$ và $(2;+\infty)$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: A</strong><br>
+                        <em>Giải chi tiết:</em> Tập xác định $D = \mathbb{R} \setminus \{2\}$. Đạo hàm $f'(x) = \frac{1(-2) - 1(1)}{(x-2)^2} = \frac{-3}{(x-2)^2} < 0, \forall x \neq 2$. Do đó hàm số nghịch biến trên các khoảng $(-\infty;2)$ và $(2;+\infty)$. Chú ý theo quy tắc viết kết luận tính đơn điệu, không gộp hai khoảng lại thành tập hợp $\mathbb{R} \setminus \{2\}$.
+                    </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="mb-6 p-4 border rounded-lg transition-colors duration-200 bg-white shadow-sm" id="p1_q12_box">
+                    <p class="font-semibold text-justify text-lg mb-2">Câu 12. Cho mặt cầu $(S)$ có tâm $I(1;-2;3)$ và tiếp xúc với mặt phẳng $(P): 2x - y + 2z - 5 = 0$. Bán kính của $(S)$ là:</p>
+                    <div class="my-4 text-center">
+                        <img src="11I.png" alt="Mặt cầu Câu 12" class="mx-auto max-w-sm border rounded-lg p-1 bg-white shadow-sm" onerror="this.outerHTML='<div class=\'text-red-500 italic p-4 border border-red-300 rounded bg-red-50\'>[Không tìm thấy ảnh 11I.png - Vui lòng đặt ảnh vào cùng thư mục]</div>'">
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q12" value="A" class="w-4 h-4 text-blue-600"> <span>A. $R=3$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q12" value="B" class="w-4 h-4 text-blue-600"> <span>B. $R=\frac{5}{3}$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q12" value="C" class="w-4 h-4 text-blue-600"> <span>C. $R=5$.</span></label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200"><input type="radio" name="p1_q12" value="D" class="w-4 h-4 text-blue-600"> <span>D. $R=\frac{3}{5}$.</span></label>
+                    </div>
+                    <div class="explanation">
+                        <strong>Đáp án đúng: B</strong><br>
+                        <em>Giải chi tiết:</em> Mặt cầu (S) tiếp xúc với mặt phẳng (P) nên bán kính mặt cầu bằng khoảng cách từ tâm I đến (P).<br>
+                        $R = d(I, P) = \frac{|2(1) - (-2) + 2(3) - 5|}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{|2 + 2 + 6 - 5|}{\sqrt{9}} = \frac{5}{3}$.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div class="mb-10">
+                <h3 class="text-xl font-bold bg-blue-100 text-blue-800 p-3 rounded-lg mb-4 shadow-sm border border-blue-200">
+                    PHẦN II. Câu trắc nghiệm đúng sai. Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+                </h3>
+
+                <!-- Q1 -->
+                <div class="mb-8 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p2_q1_box">
+                    <p class="font-semibold text-justify text-lg mb-4">Câu 1. Cho hàm số $y=\frac{x^2+2x+2}{x+1}$. Mệnh đề sau đây đúng hay sai?</p>
+                    <table class="w-full text-left border-collapse border border-gray-200 text-base custom-table">
+                        <tr class="bg-gray-100 text-gray-700 uppercase tracking-wider"><th class="border border-gray-200 p-3 rounded-tl-lg">Mệnh đề</th><th class="border border-gray-200 p-3 w-24 text-center text-green-700">Đúng</th><th class="border border-gray-200 p-3 w-24 text-center text-red-700 rounded-tr-lg">Sai</th></tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">a) Hàm số đồng biến trên các khoảng $(-\infty; -2)$ và $(0; +\infty)$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_a" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_a" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">b) Hàm số đạt cực tiểu tại $x=0$, giá trị cực tiểu $y=2$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_b" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_b" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">c) Đồ thị hàm số có tiệm cận đứng là $x=-1$ và tiệm cận xiên là $y=x+1$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_c" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_c" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">d) Giao điểm của hai đường tiệm cận là $I(-1; 0)$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_d" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q1_d" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                    </table>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án: a - Đúng, b - Đúng, c - Đúng, d - Đúng</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Chia đa thức: $y = x + 1 + \frac{1}{x+1}$. Tập xác định $\mathbb{R} \setminus \{-1\}$.<br>
+                        Đạo hàm $y' = 1 - \frac{1}{(x+1)^2} = \frac{(x+1)^2 - 1}{(x+1)^2} = \frac{x^2+2x}{(x+1)^2}$.<br>
+                        $y' = 0 \Leftrightarrow x^2+2x=0 \Leftrightarrow x=0, x=-2$.<br>
+                        - $y' > 0$ khi $x \in (-\infty; -2) \cup (0; +\infty)$, do đó hàm số đồng biến trên các khoảng $(-\infty; -2)$ và $(0; +\infty)$ (Ý a Đúng).<br>
+                        - Đạo hàm đổi dấu từ âm sang dương khi qua $x=0$, nên hàm số đạt cực tiểu tại $x=0$, $y_{CT} = 2$ (Ý b Đúng).<br>
+                        - Rõ ràng tiệm cận đứng là $x = -1$ và tiệm cận xiên là $y = x + 1$ (Ý c Đúng).<br>
+                        - Giao điểm hai đường tiệm cận: thay $x = -1$ vào $y = x+1$ ta được $y = 0$, vậy giao điểm là $I(-1;0)$ (Ý d Đúng).
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="mb-8 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p2_q2_box">
+                    <p class="font-semibold text-justify text-lg mb-4">Câu 2. Trong một lô hàng có 60% sản phẩm loại I và 40% sản phẩm loại II. Trong các sản phẩm loại I có 90% sản phẩm tốt, trong các sản phẩm loại II có 95% sản phẩm tốt. Một khách hàng chọn ngẫu nhiên một sản phẩm.<br>Gọi A là biến cố "Khách hàng chọn được sản phẩm loại I".<br>Gọi B là biến cố "Khách hàng chọn được sản phẩm tốt".</p>
+                    <table class="w-full text-left border-collapse border border-gray-200 text-base custom-table">
+                        <tr class="bg-gray-100 text-gray-700 uppercase tracking-wider"><th class="border border-gray-200 p-3 rounded-tl-lg">Mệnh đề</th><th class="border border-gray-200 p-3 w-24 text-center text-green-700">Đúng</th><th class="border border-gray-200 p-3 w-24 text-center text-red-700 rounded-tr-lg">Sai</th></tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">a) $P(A) = 0,6$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_a" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_a" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">b) $P(B|A) = 0,9$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_b" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_b" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">c) $P(B) = 0,54$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_c" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_c" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">d) Trong 460 sản phẩm tốt, số sản phẩm tốt loại II sẽ nhiều hơn số sản phẩm tốt loại I là 23 sản phẩm.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_d" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q2_d" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                    </table>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án: a - Đúng, b - Đúng, c - Sai, d - Sai</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        - Lô hàng có 60% SP loại I nên $P(A) = 0.6$ (a đúng).<br>
+                        - Trong loại I có 90% tốt nên $P(B|A) = 0.9$ (b đúng).<br>
+                        - $P(B) = P(A)P(B|A) + P(\bar{A})P(B|\bar{A}) = 0.6 \times 0.9 + 0.4 \times 0.95 = 0.54 + 0.38 = 0.92 \neq 0.54$ (c sai).<br>
+                        - Trong 460 SP tốt, số SP loại I là $460 \times (0.54/0.92) = 270$; loại II là $460 \times (0.38/0.92) = 190$. Loại II ít hơn loại I là $270 - 190 = 80$ SP (không phải nhiều hơn 23 SP, d sai).
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="mb-8 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p2_q3_box">
+                    <p class="font-semibold text-justify text-lg mb-4">Câu 3. Cho hàm số $F(x)$ là một nguyên hàm của hàm số $f(x)=2e^x$ trên $\mathbb{R}$ thỏa mãn $F(0)=4$.</p>
+                    <table class="w-full text-left border-collapse border border-gray-200 text-base custom-table">
+                        <tr class="bg-gray-100 text-gray-700 uppercase tracking-wider"><th class="border border-gray-200 p-3 rounded-tl-lg">Mệnh đề</th><th class="border border-gray-200 p-3 w-24 text-center text-green-700">Đúng</th><th class="border border-gray-200 p-3 w-24 text-center text-red-700 rounded-tr-lg">Sai</th></tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">a) $F'(x) = 2e^x$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_a" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_a" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">b) $F(1) = 2e$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_b" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_b" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">c) Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành, $x=1$ và $x=2$ là $e^2 - e$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_c" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_c" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">d) Thể tích khối tròn xoay tạo thành khi quay hình phẳng $(H)$ giới hạn bởi đồ thị của hàm số $y=f(x)$, trục hoành, $x=1$ và $x=2$ quanh trục Ox bằng $4\pi(e^4 - e^2)$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_d" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q3_d" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                    </table>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án: a - Đúng, b - Sai, c - Sai, d - Sai</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        - $F(x)$ là nguyên hàm của $f(x)$ nên $F'(x) = f(x) = 2e^x$ (a đúng).<br>
+                        - $F(x) = \int 2e^x dx = 2e^x + C$. $F(0) = 2 + C = 4 \Rightarrow C=2$. $F(x) = 2e^x + 2$. Do đó $F(1) = 2e + 2 \neq 2e$ (b sai).<br>
+                        - Diện tích $S = \int_1^2 2e^x dx = 2e^2 - 2e = 2(e^2 - e) \neq e^2-e$ (c sai).<br>
+                        - Thể tích $V = \pi \int_1^2 (2e^x)^2 dx = 4\pi \int_1^2 e^{2x} dx = 2\pi (e^4 - e^2) \neq 4\pi(e^4 - e^2)$ (d sai).
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="mb-8 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p2_q4_box">
+                    <p class="font-semibold text-justify text-lg mb-4">Câu 4. Trong không gian Oxyz, cho ba điểm $A(1;0;0)$, $B(0;2;0)$, $C(0;0;3)$. Xét các mệnh đề sau:</p>
+                    <table class="w-full text-left border-collapse border border-gray-200 text-base custom-table">
+                        <tr class="bg-gray-100 text-gray-700 uppercase tracking-wider"><th class="border border-gray-200 p-3 rounded-tl-lg">Mệnh đề</th><th class="border border-gray-200 p-3 w-24 text-center text-green-700">Đúng</th><th class="border border-gray-200 p-3 w-24 text-center text-red-700 rounded-tr-lg">Sai</th></tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">a) Mặt phẳng (ABC) có phương trình $\frac{x}{1} + \frac{y}{2} + \frac{z}{3} = 1$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_a" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_a" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">b) Thể tích tứ diện OABC bằng 1.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_b" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_b" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">c) Vectơ pháp tuyến của mặt phẳng (ABC) có thể chọn là $\vec{n} = (6; 3; 2)$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_c" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_c" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="border border-gray-200 p-3">d) Khoảng cách từ O đến mặt phẳng (ABC) bằng $\frac{6}{7}$.</td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_d" value="T" class="w-5 h-5 text-green-600"></td>
+                            <td class="border border-gray-200 p-3 text-center"><input type="radio" name="p2_q4_d" value="F" class="w-5 h-5 text-red-600"></td>
+                        </tr>
+                    </table>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án: a - Đúng, b - Đúng, c - Đúng, d - Đúng</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        - a) A, B, C nằm trên 3 trục tọa độ nên phương trình mặt phẳng theo đoạn chắn là $\frac{x}{1} + \frac{y}{2} + \frac{z}{3} = 1$ (Đúng).<br>
+                        - b) Thể tích $V = \frac{1}{6} \cdot OA \cdot OB \cdot OC = \frac{1}{6} \cdot 1 \cdot 2 \cdot 3 = 1$ (Đúng).<br>
+                        - c) Quy đồng pt mp: $6x + 3y + 2z - 6 = 0 \Rightarrow$ Vectơ pháp tuyến $\vec{n} = (6; 3; 2)$ (Đúng).<br>
+                        - d) Khoảng cách $d(O, (ABC)) = \frac{|-6|}{\sqrt{6^2 + 3^2 + 2^2}} = \frac{6}{\sqrt{36+9+4}} = \frac{6}{7}$ (Đúng).
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div class="mb-10">
+                <h3 class="text-xl font-bold bg-blue-100 text-blue-800 p-3 rounded-lg mb-4 shadow-sm border border-blue-200">
+                    PHẦN III. Câu trắc nghiệm trả lời ngắn. Thí sinh trả lời từ câu 1 đến câu 6.
+                </h3>
+
+                <!-- Q1 -->
+                <div class="mb-6 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p3_q1_box">
+                    <p class="font-semibold text-justify text-lg mb-3">Câu 1. Khi cắt một vật thể hình chiếc nêm bởi mặt phẳng vuông góc với trục Ox tại điểm có hoành độ $x$ ($-2 \le x \le 2$), mặt cắt là tam giác vuông có một góc $45^{\circ}$ và độ dài một cạnh góc vuông là $\sqrt{14-3x^2}$. Tính thể tích vật thể hình chiếc nêm trên.</p>
+                    <div class="my-4 text-center">
+                        <img src="1III.png" alt="Sơ đồ minh họa Câu 1 Phần III" class="mx-auto max-w-sm border rounded-lg p-1 bg-white shadow-sm" onerror="this.outerHTML='<div class=\'text-red-500 italic p-4 border border-red-300 rounded bg-red-50\'>[Không tìm thấy ảnh 1III.png - Vui lòng đặt ảnh vào cùng thư mục]</div>'">
+                    </div>
+                    <div class="mt-3 flex items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <label class="font-bold mr-3 text-blue-800 text-lg">Đáp án:</label>
+                        <input type="text" name="p3_q1" class="border-2 border-gray-300 p-2 rounded-lg focus:outline-none focus:border-blue-500 w-48 text-center font-semibold text-xl shadow-inner transition-colors" placeholder="...">
+                    </div>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án đúng: 20</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Mặt cắt là tam giác vuông có một góc $45^\circ$, do đó nó là tam giác vuông cân. Diện tích mặt cắt $S(x)$ được tính bởi:<br>
+                        $S(x) = \frac{1}{2} (\sqrt{14-3x^2})^2 = \frac{1}{2}(14-3x^2) = 7 - 1.5x^2$.<br>
+                        Thể tích vật thể là: $V = \int_{-2}^{2} S(x) dx = \int_{-2}^{2} (7 - 1.5x^2) dx$.<br>
+                        $V = \left[ 7x - 0.5x^3 \right]_{-2}^{2} = (14 - 4) - (-14 + 4) = 10 - (-10) = 20$.
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="mb-6 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p3_q2_box">
+                    <p class="font-semibold text-justify text-lg mb-3">Câu 2. Trong không gian với hệ tọa độ Oxyz, người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí $A(-1;2;-3)$. Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km. Mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng có phương trình $(x+1)^2+(y-2)^2+(z+3)^2=R^2$. Giá trị của $R^2$ là?</p>
+                    <div class="mt-3 flex items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <label class="font-bold mr-3 text-blue-800 text-lg">Đáp án:</label>
+                        <input type="text" name="p3_q2" class="border-2 border-gray-300 p-2 rounded-lg focus:outline-none focus:border-blue-500 w-48 text-center font-semibold text-xl shadow-inner transition-colors" placeholder="...">
+                    </div>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án đúng: 16</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Mặt cầu ranh giới của vùng phủ sóng sẽ có tâm tại vị trí trạm thu phát sóng A và bán kính R bằng bán kính phủ sóng. Do bán kính $R = 4$ km nên $R^2 = 4^2 = 16$.
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="mb-6 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p3_q3_box">
+                    <p class="font-semibold text-justify text-lg mb-3">Câu 3. Người ta điều tra thấy ở một địa phương nọ có 3% tài xế sử dụng điện thoại di động khi lái xe. Người ta nhận thấy khi tài xế lái xe gây ra tai nạn thì có 21% là do tài xế sử dụng điện thoại. Hỏi việc sử dụng điện thoại di động khi lái xe làm tăng xác suất gây tai nạn lên bao nhiêu lần so với rủi ro trung bình?</p>
+                    <div class="mt-3 flex items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <label class="font-bold mr-3 text-blue-800 text-lg">Đáp án:</label>
+                        <input type="text" name="p3_q3" class="border-2 border-gray-300 p-2 rounded-lg focus:outline-none focus:border-blue-500 w-48 text-center font-semibold text-xl shadow-inner transition-colors" placeholder="...">
+                    </div>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án đúng: 7</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Gọi $D$ là biến cố "tài xế sử dụng điện thoại", $P(D) = 0.03$.<br>
+                        Gọi $T$ là biến cố "tài xế gây ra tai nạn". Theo giả thiết, $P(D|T) = 0.21$.<br>
+                        Ta cần tìm tỉ lệ tăng xác suất gây tai nạn khi dùng điện thoại so với trung bình, tức là $\frac{P(T|D)}{P(T)}$.<br>
+                        Theo định lý Bayes: $P(D|T) = \frac{P(T|D) \cdot P(D)}{P(T)} \Rightarrow \frac{P(T|D)}{P(T)} = \frac{P(D|T)}{P(D)} = \frac{0.21}{0.03} = 7$.<br>
+                        Vậy rủi ro tăng lên 7 lần.
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="mb-6 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p3_q4_box">
+                    <p class="font-semibold text-justify text-lg mb-3">Câu 4. Trong hệ trục tọa độ $Oxyz$, cho hai điểm là $A(1;3;-1)$, $B(3;-1;5)$. Điểm $M(a;b;c)$ thỏa mãn hệ thức $\vec{MA}=3\vec{MB}$. Tính giá trị biểu thức $a-b+c$?</p>
+                    <div class="mt-3 flex items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <label class="font-bold mr-3 text-blue-800 text-lg">Đáp án:</label>
+                        <input type="text" name="p3_q4" class="border-2 border-gray-300 p-2 rounded-lg focus:outline-none focus:border-blue-500 w-48 text-center font-semibold text-xl shadow-inner transition-colors" placeholder="...">
+                    </div>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án đúng: 15</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Gọi $M(a;b;c)$. Ta có $\vec{MA} = (1-a; 3-b; -1-c)$ và $\vec{MB} = (3-a; -1-b; 5-c)$.<br>
+                        Từ hệ thức $\vec{MA} = 3\vec{MB}$, ta có:<br>
+                        $\begin{cases} 1-a = 3(3-a) \\ 3-b = 3(-1-b) \\ -1-c = 3(5-c) \end{cases} \Leftrightarrow \begin{cases} 1-a = 9-3a \\ 3-b = -3-3b \\ -1-c = 15-3c \end{cases} \Leftrightarrow \begin{cases} 2a = 8 \\ 2b = -6 \\ 2c = 16 \end{cases} \Leftrightarrow \begin{cases} a = 4 \\ b = -3 \\ c = 8 \end{cases}$<br>
+                        Giá trị biểu thức $a-b+c = 4 - (-3) + 8 = 15$.
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="mb-6 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p3_q5_box">
+                    <p class="font-semibold text-justify text-lg mb-3">Câu 5. Cho hình chóp S.ABC có đáy tam giác đều cạnh $a$. $SA \perp (ABC)$, $SA=a\sqrt{3}$. Tính số đo góc giữa hai mặt phẳng (SBC) và (ABC) theo đơn vị độ. (Làm tròn đến 1 chữ số thập phân).</p>
+                    <div class="mt-3 flex items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <label class="font-bold mr-3 text-blue-800 text-lg">Đáp án:</label>
+                        <input type="text" name="p3_q5" class="border-2 border-gray-300 p-2 rounded-lg focus:outline-none focus:border-blue-500 w-48 text-center font-semibold text-xl shadow-inner transition-colors" placeholder="...">
+                    </div>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án đúng: 63.4 (hoặc 63,4)</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Gọi H là trung điểm của BC. Vì $\Delta ABC$ đều cạnh $a$ nên trung tuyến AH cũng là đường cao, $AH \perp BC$ và $AH = \frac{a\sqrt{3}}{2}$.<br>
+                        Vì $SA \perp (ABC) \Rightarrow SA \perp BC$. Kết hợp với $AH \perp BC$, ta có $BC \perp (SAH)$.<br>
+                        Do đó, góc giữa hai mặt phẳng (SBC) và (ABC) là góc $\widehat{SHA}$.<br>
+                        Xét tam giác SAH vuông tại A: $\tan \widehat{SHA} = \frac{SA}{AH} = \frac{a\sqrt{3}}{a\sqrt{3}/2} = 2$.<br>
+                        Suy ra $\widehat{SHA} = \arctan(2) \approx 63.43^\circ$. Làm tròn đến 1 chữ số thập phân ta được $63.4$.
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="mb-6 p-5 border rounded-xl transition-colors duration-200 bg-white shadow-sm" id="p3_q6_box">
+                    <p class="font-semibold text-justify text-lg mb-3">Câu 6. Biết rằng $\int_0^1 \frac{2x+3}{2-x} dx = a\ln 2 + b$. Tính giá trị của biểu thức $a+b$.</p>
+                    <div class="mt-3 flex items-center bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <label class="font-bold mr-3 text-blue-800 text-lg">Đáp án:</label>
+                        <input type="text" name="p3_q6" class="border-2 border-gray-300 p-2 rounded-lg focus:outline-none focus:border-blue-500 w-48 text-center font-semibold text-xl shadow-inner transition-colors" placeholder="...">
+                    </div>
+                    <div class="explanation mt-4 bg-blue-50 p-4 rounded-lg">
+                        <strong>Đáp án đúng: 5</strong><br>
+                        <em>Giải chi tiết:</em><br>
+                        Ta tách tử theo mẫu: $\frac{2x+3}{2-x} = \frac{-2(-x+2) + 7}{2-x} = -2 + \frac{7}{2-x}$.<br>
+                        Tính tích phân: $\int_0^1 \left(-2 + \frac{7}{2-x}\right) dx = \left[ -2x - 7\ln|2-x| \right]_0^1$<br>
+                        Thay cận trên ($x=1$): $(-2 - 7\ln 1) = -2$.<br>
+                        Thay cận dưới ($x=0$): $(0 - 7\ln 2) = -7\ln 2$.<br>
+                        Giá trị tích phân là: $-2 - (-7\ln 2) = -2 + 7\ln 2$.<br>
+                        Đối chiếu với $a\ln 2 + b$, ta có $a=7$ và $b=-2$. Vậy $a+b = 5$.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button & Score Display -->
+            <div class="mt-10 text-center border-t-2 border-gray-100 pt-8">
+                <button id="submitBtn" class="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-4 px-10 rounded-xl text-xl shadow-lg transform transition-all hover:scale-105">Kết Thúc và Nộp Bài</button>
+                
+                <div id="resultBox" class="hidden mt-8 p-8 rounded-2xl text-left shadow-2xl border">
+                    <h2 class="text-4xl font-extrabold text-center mb-4" id="totalScore">Điểm của bạn: 0 / 10</h2>
+                    <p class="text-center text-gray-700 mb-6 text-lg">Đã hiển thị lời giải chi tiết bên dưới mỗi câu hỏi. Bạn có thể cuộn lên để xem lại!</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Đáp án Phần I
+        const answers_p1 = {
+            'p1_q1': 'D', 'p1_q2': 'C', 'p1_q3': 'B', 'p1_q4': 'A',
+            'p1_q5': 'A', 'p1_q6': 'B', 'p1_q7': 'C', 'p1_q8': 'A',
+            'p1_q9': 'A', 'p1_q10': 'A', 'p1_q11': 'A', 'p1_q12': 'B'
+        };
+
+        // Đáp án Phần II (T = True, F = False)
+        const answers_p2 = {
+            'p2_q1': { 'a': 'T', 'b': 'T', 'c': 'T', 'd': 'F' },
+            'p2_q2': { 'a': 'F', 'b': 'T', 'c': 'T', 'd': 'F' },
+            'p2_q3': { 'a': 'F', 'b': 'F', 'c': 'T', 'd': 'T' },
+            'p2_q4': { 'a': 'T', 'b': 'T', 'c': 'T', 'd': 'F' }
+        };
+
+        // Đáp án Phần III
+        const answers_p3 = {
+            'p3_q1': ['20'],
+            'p3_q2': ['16'],
+            'p3_q3': ['7'],
+            'p3_q4': ['15'], 
+            'p3_q5': ['63.4', '63,4'],
+            'p3_q6': ['5']
+        };
+
+        // Logic đếm ngược
+        let timeLeft = 90 * 60; // 90 phút
+        let timerInterval;
+
+        function startTimer() {
+            const timeDisplay = document.getElementById('timeRemaining');
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timeDisplay.innerText = "00:00";
+                    showModal("Hết giờ làm bài! Hệ thống tự động nộp bài.", true, () => {
+                        submitQuiz();
+                    });
+                } else {
+                    let minutes = Math.floor(timeLeft / 60);
+                    let seconds = timeLeft % 60;
+                    timeDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+
+        window.onload = startTimer;
+
+        // Custom Modal UI
+        function showModal(message, isAlert, onConfirm) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalMessage').innerText = message;
+            const cancelBtn = document.getElementById('modalCancelBtn');
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+            
+            modal.classList.remove('hidden');
+            
+            if (isAlert) {
+                cancelBtn.classList.add('hidden');
+                confirmBtn.innerText = "Đóng";
+                confirmBtn.onclick = () => {
+                    modal.classList.add('hidden');
+                    if(onConfirm) onConfirm();
+                };
+            } else {
+                cancelBtn.classList.remove('hidden');
+                confirmBtn.innerText = "Đồng ý";
+                
+                cancelBtn.onclick = () => {
+                    modal.classList.add('hidden');
+                };
+                confirmBtn.onclick = () => {
+                    modal.classList.add('hidden');
+                    if(onConfirm) onConfirm();
+                };
+            }
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            showModal("Bạn có chắc chắn muốn nộp bài? Kết quả sẽ được ghi nhận và không thể thay đổi.", false, () => {
+                submitQuiz();
+            });
+        });
+
+        // Hàm chấm điểm chính
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('timerDisplay').classList.add('opacity-50');
+            document.getElementById('submitBtn').style.display = 'none';
+            
+            let totalScore = 0;
+
+            // Chấm Phần 1 (0.25đ / câu đúng)
+            for (let q in answers_p1) {
+                let box = document.getElementById(q + '_box');
+                let selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers_p1[q]) {
+                    totalScore += 0.25;
+                    box.classList.add('correct-bg');
+                } else {
+                    box.classList.add('wrong-bg');
+                }
+            }
+
+            // Chấm Phần 2 (Tối đa 1.0đ/câu theo luật sai số)
+            for (let q in answers_p2) {
+                let box = document.getElementById(q + '_box');
+                let correctCount = 0;
+                let answered = false;
+
+                for (let sub in answers_p2[q]) {
+                    let name = `${q}_${sub}`;
+                    let selected = document.querySelector(`input[name="${name}"]:checked`);
+                    if (selected) {
+                        answered = true;
+                        if (selected.value === answers_p2[q][sub]) {
+                            correctCount++;
+                        }
+                    }
+                }
+
+                // Đúng 4 ý: 1.0đ, Đúng 3: 0.5đ, Đúng 2: 0.25đ, Đúng 1: 0.1đ
+                if (correctCount === 4) {
+                    totalScore += 1.0;
+                    box.classList.add('correct-bg');
+                } else {
+                    if (correctCount === 3) totalScore += 0.5;
+                    else if (correctCount === 2) totalScore += 0.25;
+                    else if (correctCount === 1) totalScore += 0.1;
+                    
+                    if (answered) {
+                        box.classList.add('wrong-bg');
+                    }
+                }
+            }
+
+            // Chấm Phần 3 (0.5đ / câu)
+            for (let q in answers_p3) {
+                let box = document.getElementById(q + '_box');
+                let input = document.querySelector(`input[name="${q}"]`);
+                let val = input.value.trim().replace(/\s+/g, '');
+                
+                let isCorrect = answers_p3[q].includes(val);
+                if (isCorrect) {
+                    totalScore += 0.5;
+                    box.classList.add('correct-bg');
+                } else {
+                    box.classList.add('wrong-bg');
+                }
+            }
+
+            // Hiển thị kết quả & Lời giải
+            let resultBox = document.getElementById('resultBox');
+            resultBox.classList.remove('hidden');
+            
+            // Xử lý làm tròn
+            totalScore = Math.round(totalScore * 100) / 100;
+            
+            let colorClass = totalScore >= 5 ? 'text-green-600' : 'text-red-600';
+            document.getElementById('totalScore').innerHTML = `Điểm của bạn: <span class="${colorClass}">${totalScore} / 10</span>`;
+            
+            if (totalScore >= 8) {
+                resultBox.classList.add('bg-green-50', 'border-green-300');
+            } else if (totalScore >= 5) {
+                resultBox.classList.add('bg-blue-50', 'border-blue-300');
+            } else {
+                resultBox.classList.add('bg-red-50', 'border-red-300');
+            }
+
+            // Khóa tất cả inputs
+            let allInputs = document.querySelectorAll('input');
+            allInputs.forEach(input => input.disabled = true);
+
+            // Hiện giải thích chi tiết
+            let explanations = document.querySelectorAll('.explanation');
+            explanations.forEach(exp => exp.style.display = 'block');
+
+            // Render lại MathJax
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise().then(() => {
+                    console.log('MathJax rendered after submit');
+                });
+            }
+
+            // Cuộn mượt mà lên đầu bảng kết quả
+            window.scrollTo({ top: resultBox.offsetTop - 50, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
